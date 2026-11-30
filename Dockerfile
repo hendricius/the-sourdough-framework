@@ -57,8 +57,12 @@ RUN wget https://github.com/mgieseki/dvisvgm/releases/download/3.1.2/dvisvgm-3.1
     make && \
     make install
 
+# make4ht stays at this commit. Since 23.11.2026 it reads the book with
+# \input{book.tex}, and tex4ht then loads book.4ht (made for the book class)
+# on top of scrbook.4ht: the first \chapter ends in "TeX capacity exceeded".
 RUN git clone https://github.com/michal-h21/make4ht.git && \
   cd make4ht && \
+  git checkout f3aeb32fc66127d5d75859e9ca9b055a2836c2ad && \
   make && \
   make install
 
