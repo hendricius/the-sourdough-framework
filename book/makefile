@@ -181,14 +181,20 @@ epub/low_res_book.epub: copy_ebook_files_low_res $(low_res_images)
 # And the one for Kindle, which is the low res ebook with every SVG picture
 # as PNG: Kindle will not convert a book with SVG pictures any more (see
 # kindle-images.sh). Its links to Loafy get their own via tags, so that Kindle
-# readers are counted apart from EPUB downloads.
+# readers are counted apart from EPUB downloads. The bibliography links back
+# to the text (ebook-backlinks.lua, Amazon asks for it) and the last page asks
+# for a rating on Amazon (kindle-review-request.xhtml).
 .PHONY: copy_ebook_files_kindle
 copy_ebook_files_kindle: low_res_ebook
 	rsync -a --delete low-res-book-epub/ kindle-book-epub/
 
-epub/kindle_book.epub: copy_ebook_files_kindle kindle-images.sh
+epub/kindle_book.epub: copy_ebook_files_kindle kindle-images.sh ebook-backlinks.lua kindle-review-request.xhtml
 	./kindle-images.sh kindle-book-epub
 	sed -i 's/via=tsf-epub-/via=tsf-kindle-/g' kindle-book-epub/OEBPS/*.html
+	texlua ebook-backlinks.lua kindle-book-epub
+	sed -i '/<\/body>/e cat kindle-review-request.xhtml' \
+		$$(grep -l 'via=tsf-kindle-end' kindle-book-epub/OEBPS/*.html)
+	grep -q 'rate-this-book' kindle-book-epub/OEBPS/*.html
 	rm -f $@
 	cd kindle-book-epub; zip -q0X ../epub/kindle_book.epub mimetype
 	cd kindle-book-epub; zip -q9XrD ../epub/kindle_book.epub ./
