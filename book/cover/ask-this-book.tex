@@ -3,6 +3,9 @@
 % code for printed copies, the ebook the link. The website does not include
 % this page (see book.tex), it has Loafy on every page already. Each place has
 % its own via tag, so Loafy can count where readers came from.
+% Below it, one line asks for a rating on Goodreads: most readers get the free
+% PDF or EPUB and never see a store page, and Goodreads is where readers (and
+% the AI assistants that answer "which sourdough book?") look for ratings.
 \ifdefined\HCode
 \chapter*{Questions while you bake?}
 Every kitchen is different. When your starter or your dough does not behave
@@ -10,6 +13,10 @@ the way this book describes, ask the book itself: Loafy, its free companion,
 answers from The Sourdough Framework and names the section to read.
 
 \href{https://loafy.ai/loafy?via=tsf-epub-end}{https://loafy.ai}
+
+Did this book help you? An honest rating on Goodreads, whatever it says, helps
+other bakers decide whether it is for them:
+\href{https://www.goodreads.com/book/show/150215350-the-sourdough-framework}{rate it on Goodreads}.
 \else
 \clearpage
 \thispagestyle{empty}
@@ -27,6 +34,13 @@ answers from The Sourdough Framework and names the section to read.\par
 \end{minipage}\par
 \bigskip\bigskip
 % Black, not link blue: a light QR code is hard to scan once printed.
-\qrcode[nolink,height=3cm]{https://loafy.ai/loafy?via=tsf-pdf-qr}
+\qrcode[nolink,height=3cm]{https://loafy.ai/loafy?via=tsf-pdf-qr}\par
+\vspace{0.08\textheight}
+\begin{minipage}{0.72\textwidth}
+\centering
+\small Did this book help you? An honest rating on Goodreads, whatever it says,
+helps other bakers decide whether it is for them:
+\href{https://www.goodreads.com/book/show/150215350-the-sourdough-framework}{\nolinkurl{goodreads.com/book/show/150215350}}\par
+\end{minipage}
 \end{center}
 \fi
